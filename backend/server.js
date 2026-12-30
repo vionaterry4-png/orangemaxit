@@ -1,6 +1,5 @@
 // ============================================================
 // server/server.js – Orange Maxit Loans Backend
-// Merged with persistence + rich bot commands
 // ============================================================
 console.log("🟠 1. Server is starting...");
 require('dotenv').config();
