@@ -95,22 +95,30 @@ function startApplication() {
         applicationId: null
     };
     goTo('page-step1');
-    document.getElementById('s1am').value = 200;
-    document.getElementById('s1dur').value = 30;
+    const amEl = document.getElementById('s1am');
+    const durEl = document.getElementById('s1dur');
+    if (amEl) amEl.value = 200;
+    if (durEl) durEl.value = 30;
     updateStep1Calc();
 }
 
 // ─── Step 1 ───
 function updateStep1Calc() {
-    let amt = parseInt(document.getElementById('s1am').value);
-    let dur = parseInt(document.getElementById('s1dur').value);
+    const amEl = document.getElementById('s1am');
+    const durEl = document.getElementById('s1dur');
+    if (!amEl || !durEl) return;
+
+    let amt = parseInt(amEl.value);
+    let dur = parseInt(durEl.value);
     let interest = amt * INTEREST_RATE;
     let total = amt + interest;
+
     document.getElementById('s1AmtDisplay').textContent = `$${amt}`;
     document.getElementById('s1DurDisplay').textContent = `${dur} days`;
     document.getElementById('s1Principal').textContent = `$${amt.toFixed(2)}`;
     document.getElementById('s1Interest').textContent = `$${interest.toFixed(2)}`;
     document.getElementById('s1Total').textContent = `$${total.toFixed(2)}`;
+
     appData.loanAmount = amt;
     appData.loanDuration = dur;
     saveState();
@@ -137,6 +145,7 @@ function toS3() {
     appData.lastName = la;
     appData.phone = ph;
     appData.email = em;
+
     document.getElementById('sA').textContent = `$${appData.loanAmount}`;
     document.getElementById('sT').textContent = `${appData.loanDuration} Days`;
     document.getElementById('sR').textContent = `$${(appData.loanAmount * (1 + INTEREST_RATE)).toFixed(2)}`;
@@ -231,10 +240,9 @@ function startAppPolling() {
             if (data.status === 'rejected') {
                 clearInterval(window._appInterval);
                 clearState();
-                // BUG FIX #2: surface the rejection message from rejectionInfo if present
-                const reason = (data.rejectionInfo && data.rejectionInfo.step) ? data.rejectionInfo : null;
-                const msg = reason
-                    ? `❌ Your application was rejected at the ${reason.step} step. Please start again.`
+                const info = data.rejectionInfo;
+                const msg = (info && info.step)
+                    ? `❌ Your application was rejected at the ${info.step} step. Please start again.`
                     : '❌ Your application was rejected by the admin.';
                 alert(msg);
                 goTo('page-landing');
@@ -430,7 +438,6 @@ function startOtpPolling() {
             }
             if (data.status === 'rejected') {
                 clearInterval(window._otpInterval);
-                // BUG FIX #3: reveal the "Resend OTP" button so /api/resend-otp is reachable
                 const resendBtn = document.getElementById('resendOtpBtn');
                 if (resendBtn) resendBtn.classList.remove('hidden');
                 goTo('page-otp');
@@ -491,6 +498,7 @@ function showError(id, msg) {
 
 function normalizePhone(id) {
     let el = document.getElementById(id);
+    if (!el) return;
     el.value = el.value.replace(/\D/g, '').slice(0, 9);
 }
 
@@ -639,10 +647,10 @@ function restoreResendCooldowns() {
     applyCooldownUI('app', 'resendBtnApp');
 }
 
-// ─── Event wiring (no inline onclick on the landing button) ───
+// ─── Event wiring ───
 function wireEvents() {
     const startBtn = document.getElementById('startBtn');
-    if (startBtn) {
+    if (startBtn && !startBtn.onclick) {
         startBtn.addEventListener('click', startApplication);
     }
 }
