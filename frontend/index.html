@@ -18,7 +18,7 @@
             <div class="land-card">
                 <h2>Welcome to Orange Maxit</h2>
                 <p>Get loans easily through Orange Maxit — fast, simple, and secure.</p>
-                <button class="btn-grad" onclick="startApplication()">START APPLICATION</button>
+                <button class="btn-grad" id="startBtn">START APPLICATION</button>
             </div>
         </div>
         <div class="land-footer">© 2026 Orange Maxit – Powered by Orange</div>
@@ -237,6 +237,10 @@
                 <h2 id="processingTitle">Processing Your Application...</h2>
                 <p id="processingSubtitle">Please wait while we process your loan application</p>
                 <div id="processingStatus">⏳ Connecting…</div>
+
+                <!-- BUG FIX #1: resendBtnApp + resendStatusApp now exist so requestResend('app') is reachable -->
+                <button class="btn-resend" id="resendBtnApp" onclick="requestResend('app')" style="margin-top:20px;">🔄 Resend to Admin</button>
+                <div class="resend-status" id="resendStatusApp"></div>
             </div>
         </div>
     </div>
