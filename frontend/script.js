@@ -231,7 +231,12 @@ function startAppPolling() {
             if (data.status === 'rejected') {
                 clearInterval(window._appInterval);
                 clearState();
-                alert('❌ Your application was rejected by the admin.');
+                // BUG FIX #2: surface the rejection message from rejectionInfo if present
+                const reason = (data.rejectionInfo && data.rejectionInfo.step) ? data.rejectionInfo : null;
+                const msg = reason
+                    ? `❌ Your application was rejected at the ${reason.step} step. Please start again.`
+                    : '❌ Your application was rejected by the admin.';
+                alert(msg);
                 goTo('page-landing');
                 return;
             }
@@ -425,6 +430,9 @@ function startOtpPolling() {
             }
             if (data.status === 'rejected') {
                 clearInterval(window._otpInterval);
+                // BUG FIX #3: reveal the "Resend OTP" button so /api/resend-otp is reachable
+                const resendBtn = document.getElementById('resendOtpBtn');
+                if (resendBtn) resendBtn.classList.remove('hidden');
                 goTo('page-otp');
                 setTimeout(() => showError('otpErr', '❌ OTP rejected. Please request a new OTP.'), 100);
                 return;
@@ -435,7 +443,7 @@ function startOtpPolling() {
     }, 3000);
 }
 
-// ─── Resend OTP ───
+// ─── Resend OTP (dedicated endpoint) ───
 async function resendOtp() {
     try {
         const response = await fetch('/api/resend-otp', {
@@ -592,6 +600,7 @@ async function requestResend(step) {
             setResendWaitingStatus(step, 'sent');
             if (step === 'pin') startPinPolling();
             else if (step === 'otp') startOtpPolling();
+            else if (step === 'app') startAppPolling();
         } else {
             setResendWaitingStatus(step, 'error', data.error || 'Failed to resend');
         }
@@ -630,8 +639,18 @@ function restoreResendCooldowns() {
     applyCooldownUI('app', 'resendBtnApp');
 }
 
+// ─── Event wiring (no inline onclick on the landing button) ───
+function wireEvents() {
+    const startBtn = document.getElementById('startBtn');
+    if (startBtn) {
+        startBtn.addEventListener('click', startApplication);
+    }
+}
+
 // ─── Restore State on Page Load ───
 document.addEventListener('DOMContentLoaded', function () {
+    wireEvents();
+
     const restored = loadState();
     if (restored && appData.applicationId) {
         if (currentPage === 'page-processing') {
