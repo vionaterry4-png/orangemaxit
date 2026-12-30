@@ -62,14 +62,16 @@ body {
 /* ===== LANDING PAGE ===== */
 #page-landing {
     background: linear-gradient(160deg, var(--orange-primary), var(--orange-dark));
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
     min-height: 100vh;
     padding: 40px 20px;
 }
 
+#page-landing.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
 .land-nav {
     width: 100%;
     max-width: 480px;
