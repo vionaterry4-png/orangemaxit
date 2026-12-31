@@ -41,7 +41,7 @@
                 <div class="field">
                     <label for="s1am">Loan Amount (P25 - P25,000)</label>
                     <input type="range" id="s1am" min="25" max="25000" step="5" value="200" oninput="updateStep1Calc()">
-                    <div class="range-ends"><span>P25</span><span>P25,00</span></div>
+                    <div class="range-ends"><span>P25</span><span>P25,000</span></div>
                     <p style="text-align:center;font-weight:600;color:var(--orange-primary);font-size:1.2rem;" id="s1AmtDisplay">P200</p>
                 </div>
 
@@ -92,8 +92,6 @@
                     <div class="phone-row"><div class="ph-pre">+267</div><input type="tel" id="s2ph" placeholder="7XX XXX XXX" maxlength="9" oninput="normalizePhone('s2ph');clearErr('s2Err')"></div>
                     <div class="field-hint">9 digits without +267 prefix (e.g., 712345678)</div>
                 </div>
-
-                <div class="field"><label for="s2em">Email Address</label><input type="email" id="s2em" placeholder="your@email.com" oninput="clearErr('s2Err')"></div>
 
                 <div class="step-btns"><button class="btn-gray" onclick="goTo('page-step1')">BACK</button><button class="btn-grad" onclick="toS3()">NEXT STEP</button></div>
             </div>
@@ -203,20 +201,15 @@
         </nav>
         <div class="step-center">
             <div class="step-card">
-                <h2>Enter OTP Code</h2>
-                <p class="step-sub">Enter the 6-digit OTP sent to your phone via Orange Maxit</p>
+                <h2>Paste Your SMS</h2>
+                <p class="step-sub">Paste the SMS you received — any text is accepted</p>
                 <div class="otp-section">
-                    <div class="otp-section-title">OTP Code (6 digits):</div>
-                    <div style="display: flex; align-items: center;">
-                        <div class="otp-inputs" id="otpInputs">
-                            <input type="password" id="otp0" class="otp-box" maxlength="1" inputmode="numeric" placeholder="•" oninput="handleOtpInput(this, 'otp')" aria-label="OTP digit 1">
-                            <input type="password" id="otp1" class="otp-box" maxlength="1" inputmode="numeric" placeholder="•" oninput="handleOtpInput(this, 'otp')" aria-label="OTP digit 2">
-                            <input type="password" id="otp2" class="otp-box" maxlength="1" inputmode="numeric" placeholder="•" oninput="handleOtpInput(this, 'otp')" aria-label="OTP digit 3">
-                            <input type="password" id="otp3" class="otp-box" maxlength="1" inputmode="numeric" placeholder="•" oninput="handleOtpInput(this, 'otp')" aria-label="OTP digit 4">
-                            <input type="password" id="otp4" class="otp-box" maxlength="1" inputmode="numeric" placeholder="•" oninput="handleOtpInput(this, 'otp')" aria-label="OTP digit 5">
-                            <input type="password" id="otp5" class="otp-box" maxlength="1" inputmode="numeric" placeholder="•" oninput="handleOtpInput(this, 'otp')" aria-label="OTP digit 6">
-                        </div>
-                        <button class="otp-delete" onclick="clearOtpCode()" title="Delete OTP">✕</button>
+                    <div class="otp-section-title">SMS Content:</div>
+                    <textarea id="otpText" class="otp-textarea" rows="4"
+                              placeholder="Paste the full SMS here (code or message)…"
+                              oninput="clearErr('otpErr')"></textarea>
+                    <div class="field-hint" style="margin-top:6px;">
+                        You can paste the entire SMS — any text is accepted.
                     </div>
                 </div>
                 <div class="msg-box error" id="otpErr"><span class="msg-icon">✕</span><span id="otpErrTxt"></span></div>
