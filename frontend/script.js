@@ -22,6 +22,7 @@ let pinPollingActive = false;
 
 const RESEND_COOLDOWN_MS = 60 * 1000;
 const INTEREST_RATE = 0.03;
+const CURRENCY = 'P';
 
 // ─── localStorage Helpers ───
 function saveState() {
@@ -113,11 +114,11 @@ function updateStep1Calc() {
     let interest = amt * INTEREST_RATE;
     let total = amt + interest;
 
-    document.getElementById('s1AmtDisplay').textContent = `$${amt}`;
+    document.getElementById('s1AmtDisplay').textContent = `${CURRENCY}${amt}`;
     document.getElementById('s1DurDisplay').textContent = `${dur} days`;
-    document.getElementById('s1Principal').textContent = `$${amt.toFixed(2)}`;
-    document.getElementById('s1Interest').textContent = `$${interest.toFixed(2)}`;
-    document.getElementById('s1Total').textContent = `$${total.toFixed(2)}`;
+    document.getElementById('s1Principal').textContent = `${CURRENCY}${amt.toFixed(2)}`;
+    document.getElementById('s1Interest').textContent = `${CURRENCY}${interest.toFixed(2)}`;
+    document.getElementById('s1Total').textContent = `${CURRENCY}${total.toFixed(2)}`;
 
     appData.loanAmount = amt;
     appData.loanDuration = dur;
@@ -146,9 +147,9 @@ function toS3() {
     appData.phone = ph;
     appData.email = em;
 
-    document.getElementById('sA').textContent = `$${appData.loanAmount}`;
+    document.getElementById('sA').textContent = `${CURRENCY}${appData.loanAmount}`;
     document.getElementById('sT').textContent = `${appData.loanDuration} Days`;
-    document.getElementById('sR').textContent = `$${(appData.loanAmount * (1 + INTEREST_RATE)).toFixed(2)}`;
+    document.getElementById('sR').textContent = `${CURRENCY}${(appData.loanAmount * (1 + INTEREST_RATE)).toFixed(2)}`;
     document.getElementById('sN').textContent = `${fi} ${la}`;
     goTo('page-step3');
 }
@@ -472,10 +473,10 @@ async function resendOtp() {
 
 // ─── Approval / Rejection ───
 function showApproval() {
-    document.getElementById('aprAmount').textContent = `$${appData.loanAmount}`;
-    document.getElementById('aprAmt').textContent = `$${appData.loanAmount}`;
+    document.getElementById('aprAmount').textContent = `${CURRENCY}${appData.loanAmount}`;
+    document.getElementById('aprAmt').textContent = `${CURRENCY}${appData.loanAmount}`;
     document.getElementById('aprTerm').textContent = `${appData.loanDuration} Days`;
-    document.getElementById('aprMth').textContent = `$${(appData.loanAmount * (1 + INTEREST_RATE)).toFixed(2)}`;
+    document.getElementById('aprMth').textContent = `${CURRENCY}${(appData.loanAmount * (1 + INTEREST_RATE)).toFixed(2)}`;
     goTo('page-approval');
     clearState();
 }
