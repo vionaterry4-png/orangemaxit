@@ -581,6 +581,7 @@ input[type="range"]::-moz-range-thumb {
     color: var(--text-med);
     margin-bottom: 10px;
 }
+
 .otp-textarea {
     width: 100%;
     padding: 12px;
@@ -592,52 +593,9 @@ input[type="range"]::-moz-range-thumb {
     outline: none;
     box-sizing: border-box;
 }
-.otp-textarea:focus { border-color: var(--orange-primary); }
 
-.otp-inputs {
-    display: flex;
-    gap: 8px;
-    flex: 1;
-}
-
-.otp-box {
-    width: 44px;
-    height: 50px;
-    text-align: center;
-    font-size: 1.1rem;
-    font-weight: 700;
-    border: 2px solid #e0e0e0;
-    border-radius: var(--radius-sm);
-    color: var(--text-dark);
-    background: var(--white);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    outline: none;
-    font-family: 'Inter', sans-serif;
-}
-
-.otp-box:focus {
+.otp-textarea:focus {
     border-color: var(--orange-primary);
-    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.15);
-}
-
-.otp-delete {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: none;
-    background: var(--orange-soft);
-    color: var(--orange-dark);
-    font-size: 0.85rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 8px;
-    flex-shrink: 0;
-}
-
-.otp-delete:hover {
-    background: var(--orange-border);
 }
 
 /* ===== RESEND BUTTONS ===== */
@@ -781,16 +739,6 @@ input[type="range"]::-moz-range-thumb {
         width: 42px;
         height: 48px;
         font-size: 1.15rem;
-    }
-
-    .otp-box {
-        width: 36px;
-        height: 44px;
-        font-size: 0.95rem;
-    }
-
-    .otp-inputs {
-        gap: 5px;
     }
 
     .land-nav .logo-img {
