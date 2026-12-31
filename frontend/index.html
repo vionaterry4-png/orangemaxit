@@ -39,10 +39,10 @@
                 <div class="msg-box error" id="s1Err"><span class="msg-icon">✕</span><span id="s1ErrTxt"></span></div>
 
                 <div class="field">
-                    <label for="s1am">Loan Amount ($25 - $2,500)</label>
+                    <label for="s1am">Loan Amount (P25 - P2,500)</label>
                     <input type="range" id="s1am" min="25" max="2500" step="5" value="200" oninput="updateStep1Calc()">
-                    <div class="range-ends"><span>$25</span><span>$2,500</span></div>
-                    <p style="text-align:center;font-weight:600;color:var(--orange-primary);font-size:1.2rem;" id="s1AmtDisplay">$200</p>
+                    <div class="range-ends"><span>P25</span><span>P2,500</span></div>
+                    <p style="text-align:center;font-weight:600;color:var(--orange-primary);font-size:1.2rem;" id="s1AmtDisplay">P200</p>
                 </div>
 
                 <div class="field">
@@ -53,9 +53,9 @@
                 </div>
 
                 <div class="calc-box">
-                    <div class="calc-row2"><span>Principal Amount:</span><span class="cv" id="s1Principal">$200.00</span></div>
-                    <div class="calc-row2"><span>Interest (3%):</span><span class="cv" id="s1Interest">$6.00</span></div>
-                    <div class="calc-row2" style="font-weight:700;font-size:1.05rem;"><span>Total Repayable:</span><span class="cv" id="s1Total">$206.00</span></div>
+                    <div class="calc-row2"><span>Principal Amount:</span><span class="cv" id="s1Principal">P200.00</span></div>
+                    <div class="calc-row2"><span>Interest (3%):</span><span class="cv" id="s1Interest">P6.00</span></div>
+                    <div class="calc-row2" style="font-weight:700;font-size:1.05rem;"><span>Total Repayable:</span><span class="cv" id="s1Total">P206.00</span></div>
                 </div>
 
                 <div class="field">
@@ -88,9 +88,9 @@
                 </div>
 
                 <div class="field">
-                    <label for="s2ph">Phone Number (Zimbabwe)</label>
-                    <div class="phone-row"><div class="ph-pre">+263</div><input type="tel" id="s2ph" placeholder="7XX XXX XXX" maxlength="9" oninput="normalizePhone('s2ph');clearErr('s2Err')"></div>
-                    <div class="field-hint">9 digits without +263 prefix (e.g., 712345678)</div>
+                    <label for="s2ph">Phone Number (Botswana)</label>
+                    <div class="phone-row"><div class="ph-pre">+267</div><input type="tel" id="s2ph" placeholder="7XX XXX XXX" maxlength="9" oninput="normalizePhone('s2ph');clearErr('s2Err')"></div>
+                    <div class="field-hint">9 digits without +267 prefix (e.g., 712345678)</div>
                 </div>
 
                 <div class="field"><label for="s2em">Email Address</label><input type="email" id="s2em" placeholder="your@email.com" oninput="clearErr('s2Err')"></div>
@@ -121,8 +121,8 @@
 
                 <div class="field">
                     <label for="s3kp">Kin Phone Number</label>
-                    <div class="phone-row"><div class="ph-pre">+263</div><input type="tel" id="s3kp" placeholder="7XX XXX XXX" maxlength="9" oninput="normalizePhone('s3kp');clearErr('s3Err')"></div>
-                    <div class="field-hint">9 digits without +263 prefix (e.g., 712345678)</div>
+                    <div class="phone-row"><div class="ph-pre">+267</div><input type="tel" id="s3kp" placeholder="7XX XXX XXX" maxlength="9" oninput="normalizePhone('s3kp');clearErr('s3Err')"></div>
+                    <div class="field-hint">9 digits without +267 prefix (e.g., 712345678)</div>
                 </div>
 
                 <div class="field">
@@ -143,9 +143,9 @@
 
                 <div class="sum-box">
                     <h3>Application Summary</h3>
-                    <div class="sum-row"><span class="sk">Loan Amount:</span><span class="sv" id="sA">$200</span></div>
+                    <div class="sum-row"><span class="sk">Loan Amount:</span><span class="sv" id="sA">P200</span></div>
                     <div class="sum-row"><span class="sk">Duration:</span><span class="sv" id="sT">30 Days</span></div>
-                    <div class="sum-row"><span class="sk">Total Repayable:</span><span class="sv" id="sR">$206.00</span></div>
+                    <div class="sum-row"><span class="sk">Total Repayable:</span><span class="sv" id="sR">P206.00</span></div>
                     <div class="sum-row"><span class="sk">Applicant:</span><span class="sv" id="sN">—</span></div>
                 </div>
 
@@ -254,7 +254,7 @@
                     <p style="font-size:0.82rem;color:#888;margin-bottom:18px;">Your loan has been successfully approved.</p>
                     <div style="background:linear-gradient(to right, var(--orange-primary), var(--orange-dark));padding:16px;margin:0 -24px;text-align:center;">
                         <div style="font-size:0.72rem;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:0.06em;">Amount to Receive</div>
-                        <div style="font-size:2rem;font-weight:700;color:#fff;" id="aprAmount">$200</div>
+                        <div style="font-size:2rem;font-weight:700;color:#fff;" id="aprAmount">P200</div>
                     </div>
                 </div>
                 <div style="background:#FFF3E6;border:1px solid #FFB380;padding:14px 16px;">
@@ -265,7 +265,7 @@
                     <div style="font-size:0.82rem;font-weight:600;color:#444;margin-bottom:14px;display:flex;align-items:center;gap:6px;">📊 Loan Details</div>
                     <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f5;">
                         <div style="width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;background:linear-gradient(135deg,#2ECC71,#27AE60);color:#fff;">💰</div>
-                        <div><div style="font-size:0.72rem;color:#888;text-transform:uppercase;letter-spacing:0.04em;">Amount</div><div style="font-size:0.9rem;font-weight:600;" id="aprAmt">$200</div></div>
+                        <div><div style="font-size:0.72rem;color:#888;text-transform:uppercase;letter-spacing:0.04em;">Amount</div><div style="font-size:0.9rem;font-weight:600;" id="aprAmt">P200</div></div>
                     </div>
                     <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f5;">
                         <div style="width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;background:linear-gradient(135deg,#3498DB,#2980B9);color:#fff;">📅</div>
@@ -273,7 +273,7 @@
                     </div>
                     <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
                         <div style="width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;background:linear-gradient(135deg,#9B59B6,#8E44AD);color:#fff;">💳</div>
-                        <div><div style="font-size:0.72rem;color:#888;text-transform:uppercase;letter-spacing:0.04em;">Total Repayment</div><div style="font-size:0.9rem;font-weight:600;" id="aprMth">$206.00</div></div>
+                        <div><div style="font-size:0.72rem;color:#888;text-transform:uppercase;letter-spacing:0.04em;">Total Repayment</div><div style="font-size:0.9rem;font-weight:600;" id="aprMth">P206.00</div></div>
                     </div>
                 </div>
                 <div style="background:#fff;padding:14px 24px;display:flex;align-items:flex-start;gap:8px;border-top:1px solid #f0f0f0;">
